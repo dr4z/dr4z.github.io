@@ -1,0 +1,66 @@
+/* Meerblau: heller Himmel, zum Seitenende tieferes Wasser, kräftiges Blau für alles Hervorgehobene. */
+:root { --himmel: #EDF5FA; --wasser: #BEDCEA; --tinte: #0B2233; --leise: #3F5768; --linie: #A9C8D8; --blau: #075E91; --rand: clamp(20px, 4vw, 56px); }
+* { box-sizing: border-box; }
+html { min-height: 100%; background: linear-gradient(var(--himmel), var(--wasser)); }
+::selection { background: var(--blau); color: #fff; }
+body { margin: 0; color: var(--tinte); font: 400 17px/1.55 "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+a { color: inherit; text-decoration: none; }
+a:hover, nav a[aria-current] { color: var(--blau); }
+nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+:focus-visible { outline: 2px solid var(--blau); outline-offset: 4px; }
+h1, h2 { font-weight: 500; letter-spacing: -0.025em; line-height: 1.05; margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 60ch; }
+
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 32px; padding: 20px max(var(--rand), env(safe-area-inset-right)) 0 max(var(--rand), env(safe-area-inset-left)); }
+.marke { font-size: 28px; font-weight: 500; letter-spacing: -0.04em; line-height: 44px; }
+nav { display: flex; flex-wrap: wrap; column-gap: clamp(16px, 2.6vw, 36px); font-size: 16px; }
+nav a { display: flex; align-items: center; gap: 7px; min-height: 44px; }
+main { max-width: 1292px; margin: 0 auto; padding: clamp(56px, 9vw, 120px) var(--rand) 120px; }
+main > h1 { font-size: clamp(48px, 7vw, 92px); margin-bottom: clamp(36px, 5vw, 72px); }
+
+/* Startseite */
+.start { position: fixed; inset: 0; max-width: none; padding: 0; touch-action: none; }
+.start canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.start h1 { position: absolute; left: var(--rand); bottom: 60%; margin: 0; font-size: clamp(64px, min(20vw, 22vh), 184px); line-height: 0.76; text-box: trim-both cap alphabetic; letter-spacing: -0.045em; pointer-events: none; }
+body:has(.start) header { position: relative; z-index: 1; justify-content: flex-end; pointer-events: none; }
+body:has(.start) nav { pointer-events: auto; }
+body:has(.start) .marke { display: none; }
+
+/* Reisen */
+.reisen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 7vw, 96px) clamp(24px, 4vw, 56px); }
+.reisen img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 20px; }
+.reisen h2 { font-size: clamp(26px, 2.6vw, 34px); }
+.reisen .ort { color: var(--leise); margin: 6px 0 12px; }
+.reisen article:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+.reisen article:first-child img { grid-column: 1 / -1; aspect-ratio: 16 / 8; margin-bottom: 28px; }
+.reisen article:first-child h2 { font-size: clamp(32px, 4.4vw, 56px); }
+.reisen article:first-child .ort { grid-column: 1; margin-top: 14px; }
+.reisen article:first-child p:last-child { grid-column: 2; grid-row: 2 / span 2; }
+
+/* Medien */
+.medien { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--tinte); }
+.medien li { border-bottom: 1px solid var(--linie); }
+.medien a { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 260px); gap: 4px 32px; align-items: baseline; padding: 26px 0; }
+.medien strong { font-size: clamp(20px, 2vw, 25px); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; }
+.medien time, .medien span { color: var(--leise); font-variant-numeric: tabular-nums; }
+.medien a[href] span::after { content: " ↗"; color: var(--blau); }
+
+/* Privat */
+form { margin-top: 40px; max-width: 460px; }
+label { display: block; font-weight: 500; margin-bottom: 8px; }
+.feld { display: flex; gap: 12px; }
+input { flex: 1; min-width: 0; height: 52px; padding: 0 14px; font: inherit; color: inherit; background: #fff; border: 1px solid #6B7F8B; border-radius: 0; }
+button { height: 52px; padding: 0 26px; font: inherit; font-weight: 500; color: #fff; background: var(--tinte); border: 0; border-radius: 0; cursor: pointer; }
+button:hover { background: var(--blau); }
+button:disabled { opacity: .6; cursor: progress; }
+#meldung { margin-top: 12px; min-height: 1.55em; color: var(--blau); }
+#privat h1:focus { outline: none; }
+.dokumente { margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--linie); max-width: 60ch; }
+.dokumente a { display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--linie); }
+
+@media (max-width: 640px) {
+  .reisen { grid-template-columns: minmax(0, 1fr); }
+  .reisen article:first-child { display: block; }
+  .reisen article:first-child img { aspect-ratio: 4 / 3; margin-bottom: 20px; }
+  .medien a { grid-template-columns: minmax(0, 1fr); padding: 20px 0; }
+}
